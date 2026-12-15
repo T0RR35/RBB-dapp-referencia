@@ -8,7 +8,7 @@ node_modules/
 **/coverage/
 frontend/dist/
 
-# SEGREDOS: nunca versionar
+# segredos
 .env
 .env.local
 *.key
@@ -16,7 +16,7 @@ frontend/dist/
 
 # dados locais
 backend/data/
-contracts/ignition/deployments/chain-*/   # deploy na rede toy é descartável
+contracts/ignition/deployments/chain-*/ 
 
-# a rede toy é baixada na hora (ver infra/scripts/toy-up.sh)
+# a rede toy é baixada na hora 
 infra/.cache/
