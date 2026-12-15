@@ -1,0 +1,4 @@
+# Deixa o Git decidir o fim de linha dos textos comuns
+* text=auto
+# Scripts executados no Linux/WSL/Docker precisam sempre de LF
+*.sh text eol=lf

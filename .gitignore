@@ -1,0 +1,22 @@
+roadmap.md
+
+# dependências e builds
+node_modules/
+**/artifacts/
+**/cache/
+**/typechain-types/
+**/coverage/
+frontend/dist/
+
+# SEGREDOS: nunca versionar
+.env
+.env.local
+*.key
+*.pem
+
+# dados locais
+backend/data/
+contracts/ignition/deployments/chain-*/   # deploy na rede toy é descartável
+
+# a rede toy é baixada na hora (ver infra/scripts/toy-up.sh)
+infra/.cache/

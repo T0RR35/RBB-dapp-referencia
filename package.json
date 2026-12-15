@@ -1,0 +1,20 @@
+{
+  "name": "rbb-dapp-referencia",
+  "private": true,
+  "workspaces": ["contracts", "backend", "frontend", "packages/*"],
+  "scripts": {
+    "infra:up": "bash infra/scripts/toy-up.sh",
+    "infra:down": "bash infra/scripts/toy-down.sh",
+    "infra:status": "bash infra/scripts/toy-status.sh",
+    "infra:status:ps": "powershell -ExecutionPolicy Bypass -File infra/scripts/toy-status.ps1",
+    "contratos:compilar": "npm run compile -w contracts",
+    "contratos:testar": "npm run test -w contracts",
+    "contratos:deploy:toy": "npm run deploy:toy -w contracts",
+    "front:env": "node scripts/gerar-env-front.js",
+    "back:dev": "npm run dev -w backend",
+    "front:dev": "npm run dev -w frontend"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.0"
+  }
+}
