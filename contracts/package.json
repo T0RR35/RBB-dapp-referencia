@@ -1,0 +1,23 @@
+{
+  "name": "contracts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:toy": "hardhat test --network toy",
+    "coverage": "hardhat coverage",
+    "deploy:toy": "hardhat ignition deploy ignition/modules/RegistroDocumentos.js --network toy --reset && hardhat run scripts/exportar.js --network toy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.6.1",
+    "hardhat": "^2.30.0"
+  }
+}
