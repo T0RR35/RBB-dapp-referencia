@@ -15,6 +15,7 @@ contract RegistroDocumentos {
     address public admin; 
     mapping(address => bool) public emissores; // quem pode registrar
     mapping(bytes32 => Registro) private registros; // hash => registro (igual ao HashMap do Java)
+    uint256 public totalRegistros; // contador de registros feitos
 
     // eventos 
     event EmissorAlterado(address indexed conta, bool autorizado);
@@ -54,6 +55,7 @@ contract RegistroDocumentos {
             quando: uint64(block.timestamp),
             revogado: false
         });
+        totalRegistros++;
 
         emit DocumentoRegistrado(hash, msg.sender);
     }
@@ -61,7 +63,7 @@ contract RegistroDocumentos {
     function revogar(bytes32 hash) external {
         Registro storage r = registros[hash]; // ponteiro para o registro que está na storage 
         if (r.emissor == address(0)) revert NaoRegistrado(hash);
-        if (r.emissor != admin && r.emissor != msg.sender) revert NaoEAdmin(msg.sender);
+        if (msg.sender != r.emissor && msg.sender != admin) revert NaoEAdmin(msg.sender);
 
         r.revogado = true;
         emit DocumentoRevogado(hash, msg.sender);
