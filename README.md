@@ -100,7 +100,11 @@ npm run infra:status
 
 Depois do `infra:status`, copiar o `chainId` exibido para `CHAIN_ID_TOY` no `.env`.
 
-Também é necessário preencher `PRIVATE_KEY` no `.env` com uma chave de teste local (usada para publicar o contrato). Essa chave não deve ser uma chave real.
+Também é necessário preencher `PRIVATE_KEY` no `.env` com uma chave de teste local (usada para assinar/publicar o contrato). Essa chave não deve ser uma chave real.
+
+- O `infra:up` cria a rede local e salva as chaves em `infra/.cache/start-network/.env.configs/nodes/<nome>/key` (geradas localmente, apenas para teste).
+- **Não precisa ser necessariamente a do writer.** A `PRIVATE_KEY` é só a conta que assina a transação; o `RPC_TOY` (por padrão o endpoint do writer, `http://127.0.0.1:10003`) é só o nó que recebe/encaminha essa transação. Qualquer conta válida/aceita pela rede toy pode ser usada.
+- **Opção prática (padrão deste projeto):** usar a chave do writer, copiando o conteúdo de `infra/.cache/start-network/.env.configs/nodes/writer/key` para `PRIVATE_KEY` no `.env`.
 
 ### 3. Testar e publicar o contrato
 
