@@ -137,7 +137,26 @@ npm run front:dev
 ```
 - Inicia o frontend (Vite). O terminal mostrará o endereço local (normalmente `http://localhost:5173`).
 
-### 5. Comandos úteis
+### 5. Configurar a MetaMask (rede toy)
+
+Para registrar documentos pelo frontend, a MetaMask precisa estar na rede toy e usar uma conta autorizada como emissor.
+
+1. No MetaMask, adicione uma rede manualmente:
+   - **Nome da rede:** RBB Toy Local (ou outro)
+   - **RPC URL:** `http://127.0.0.1:10003`
+   - **Chain ID:** `648629` (o mesmo de `CHAIN_ID_TOY` no `.env`)
+   - **Símbolo da moeda:** ETH
+
+2. Importe a conta de teste que fez o deploy (admin/emissor padrão):
+   - No MetaMask: **Importar conta** (ou "Import account") -> cole a chave privada.
+   - Use a chave de `infra/.cache/start-network/.env.configs/nodes/writer/key` (chave local de teste; nunca usar chave real).
+   - Essa conta corresponde ao admin/emissor padrão porque o deploy foi feito com essa `PRIVATE_KEY`.
+
+3. Conecte essa conta no frontend.
+
+> Se você conectar outra conta, o registro vai falhar com `NaoEEmissor` (a conta não está autorizada no contrato). Nesse caso, importe/use a conta admin acima ou autorize a outra conta chamando `definirEmissor(endereco, true)` com o admin.
+
+### 6. Comandos úteis
 
 ```bash
 npm run infra:down
