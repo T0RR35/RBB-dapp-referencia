@@ -9,7 +9,7 @@
     "test": "hardhat test",
     "test:toy": "hardhat test --network toy",
     "coverage": "hardhat coverage",
-    "deploy:toy": "hardhat ignition deploy ignition/modules/RegistroDocumentos.js --network toy --reset && hardhat run scripts/exportar.js --network toy",
+    "deploy:toy": "node scripts/deploy-toy.js",
     "lint:sol": "solhint 'contracts/**/*.sol'"
   },
   "keywords": [],
