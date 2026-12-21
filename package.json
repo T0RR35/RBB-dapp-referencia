@@ -17,7 +17,8 @@
     "contratos:deploy:toy": "npm run deploy:toy -w contracts",
     "front:env": "node scripts/gerar-env-front.js",
     "back:dev": "npm run dev -w backend",
-    "front:dev": "npm run dev -w frontend"
+    "front:dev": "npm run dev -w frontend",
+    "smoke": "node scripts/smoke.js"
   },
   "devDependencies": {
     "dotenv": "^16.4.0"
