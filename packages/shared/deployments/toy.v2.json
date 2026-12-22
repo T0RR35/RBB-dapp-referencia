@@ -1,0 +1,9 @@
+{
+  "contrato": "RegistroDocumentosV2",
+  "rede": "toy",
+  "chainId": 648629,
+  "address": "0xaeDe0BE32ED1dB9Bb953596e034C1C40c5C26F9f",
+  "admin": "0x2C4d953E1D2b0851A5BE035C3E5D22DF10127B1b",
+  "blocoDeploy": 6794,
+  "txDeploy": "0x97771590970bcad4e0c96c7913fec193a33231aad26facb40e8dd997b8a7ddd4"
+}
