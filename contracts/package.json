@@ -10,7 +10,9 @@
     "test:toy": "hardhat test --network toy",
     "coverage": "hardhat coverage",
     "deploy:toy": "node scripts/deploy-toy.js",
-    "lint:sol": "solhint 'contracts/**/*.sol'"
+    "lint:sol": "solhint 'contracts/**/*.sol'",
+    "deploy:v2:toy": "hardhat run scripts/deploy-v2.js --network toy",
+    "seed:toy": "hardhat run scripts/seed-toy.js --network toy"
   },
   "keywords": [],
   "author": "",
