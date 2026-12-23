@@ -223,7 +223,7 @@ function criarApp({ leitura, escrita, provider, indice, config, overrides = {} }
   });
 
   // ROTAS POST (TEM QUE TER CHAVE)
-  app.post("/documentos", exigirChave, limitarEscrita, express.json({ limit: "10kb" }), async (req, res) => {
+  app.post("/documentos", exigirChave, limitarEscrita(), express.json({ limit: "10kb" }), async (req, res) => {
     if (!escrita) {
       return res.status(503).json({ erro: "PRIVATE_KEY não configurada" });
     }
@@ -249,7 +249,7 @@ function criarApp({ leitura, escrita, provider, indice, config, overrides = {} }
     }
   });
 
-  app.post("/documentos/:hash/revogar", exigirChave, limitarEscrita, express.json({ limit: "10kb" }), async (req, res) => {
+  app.post("/documentos/:hash/revogar", exigirChave, limitarEscrita(), express.json({ limit: "10kb" }), async (req, res) => {
     if (!escrita) {
       return res.status(503).json({ erro: "PRIVATE_KEY não configurada" });
     }
