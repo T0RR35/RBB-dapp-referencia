@@ -20,7 +20,11 @@
     "front:dev": "npm run dev -w frontend",
     "smoke": "node scripts/smoke.js",
     "contratos:deploy:v2:toy": "npm --prefix contracts run deploy:v2:toy",
-    "contratos:seed:toy": "npm --prefix contracts run seed:toy"
+    "contratos:seed:toy": "npm --prefix contracts run seed:toy",
+    "back:v2": "npm --prefix backend run dev:v2",
+    "back:test": "npm --prefix backend test",
+    "front:env:v2": "node scripts/gerar-env-front-v2.js"
+
   },
   "devDependencies": {
     "dotenv": "^16.4.0"
