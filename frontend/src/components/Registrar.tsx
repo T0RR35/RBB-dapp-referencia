@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { keccak256 } from "ethers";
-import { contratoEscrita } from "../chain/contrato";
-import { traduzirErro } from "../chain/erros";
+import { contratoEscrita } from "../lib/contrato.v1";
+import { traduzirErro } from "../lib/erros.v1";
 
 export function Registrar() {
     const [hash, setHash] = useState("");
