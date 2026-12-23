@@ -6,7 +6,9 @@
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "dev:v2": "node --watch src/v2/server.js",
+    "start:v2": "node src/v2/server.js"
   },
   "keywords": [],
   "author": "",

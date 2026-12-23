@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { contratoLeitura } from "../chain/contrato";
-import { traduzirErro } from "../chain/erros";
+import { contratoLeitura } from "../lib/contrato.v1";
+import { traduzirErro } from "../lib/erros.v1";
 
 export function Consultar() {
     const [hash, setHash] = useState("");
