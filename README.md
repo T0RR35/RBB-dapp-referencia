@@ -210,6 +210,12 @@ REDE_TOY=<nome-da-rede-do-toy> docker compose -f infra/observabilidade/docker-co
 ```
 - Sobe o **Prometheus** em `http://localhost:9090` e o **Grafana** em `http://localhost:3001` (login inicial `admin`/`admin`).
 
+Para parar só o Prometheus e o Grafana (sem mexer na rede toy):
+
+```bash
+docker compose -f infra/observabilidade/docker-compose.yml down
+```
+
 ## Fluxo do projeto
 
 1. **A rede local entra no ar**: o Besu roda em Docker e expõe uma RPC (o ponto de conexão usado por aplicações para falar com a rede).
