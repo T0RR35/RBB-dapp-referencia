@@ -14,9 +14,6 @@
     "infra:status:ps": "powershell -ExecutionPolicy Bypass -File infra/scripts/toy-status.ps1",
     "contratos:compilar": "npm run compile -w contracts",
     "contratos:testar": "npm run test -w contracts",
-    "contratos:deploy:toy": "npm run deploy:toy -w contracts",
-    "front:env": "node scripts/gerar-env-front.js",
-    "back:dev": "npm run dev -w backend",
     "front:dev": "npm run dev -w frontend",
     "smoke": "node scripts/smoke.js",
     "contratos:deploy:v2:toy": "npm --prefix contracts run deploy:v2:toy",
@@ -24,7 +21,6 @@
     "back:v2": "npm --prefix backend run dev",
     "back:test": "npm --prefix backend test",
     "front:env:v2": "node scripts/gerar-env-front-v2.js"
-
   },
   "devDependencies": {
     "dotenv": "^16.4.0"

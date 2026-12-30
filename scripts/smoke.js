@@ -99,13 +99,12 @@ async function main() {
         falha(`O bloco não andou (${bloco1} → ${bloco2}). O validator está de pé?`);
     }
 
-    // verifica se contratos publicados ainda existem na rede
-    for (const arquivo of ["toy.json", "toy.v2.json"]) {
-        const endereco = enderecoDoDeployment(arquivo);
-        if (!endereco) {
-            aviso(`${arquivo}: não encontrei endereço (ainda não fez deploy?)`);
-            continue;
-        }
+    // verifica se o contrato publicado ainda existe na rede
+    const arquivo = "toy.v2.json";
+    const endereco = enderecoDoDeployment(arquivo);
+    if (!endereco) {
+        aviso(`${arquivo}: não encontrei endereço (ainda não fez deploy?)`);
+    } else {
         const codigo = await rpc("eth_getCode", [endereco, "latest"]);
         if (codigo && codigo !== "0x") {
             ok(`${arquivo}: há contrato em ${endereco}`);
