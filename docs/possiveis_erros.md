@@ -114,17 +114,23 @@ Depois, conferir com `npm run infra:status`.
 
 ## 6) Erro no deploy por chave ausente
 
-**Sintoma:** falha ao rodar `npm run contratos:deploy:toy` por falta de `PRIVATE_KEY`.
+**Sintoma:** falha ao rodar `npm run contratos:deploy:v2:toy` por falta de `PRIVATE_KEY`.
 
 **Como resolver:** preencher `PRIVATE_KEY` no `.env` com uma chave de teste (somente para ambiente local). Nunca usar chave real.
 
 ---
 
-## 7) Rede local foi recriada e o deploy falha por estado antigo
+## 7) Rede local foi recriada e o contrato não existe mais
 
-**Sintoma:** após apagar/recriar a rede, o deploy não bate com o estado anterior.
+**Sintoma:** após apagar/recriar a rede, o endereço salvo em `packages/shared/deployments/toy.v2.json` não tem mais contrato (o `npm run smoke` acusa isso).
 
-**Como resolver:** o script `npm run contratos:deploy:toy` já usa `--reset`. Se for rodar o comando do Hardhat manualmente, incluir `--reset` ao publicar na rede toy.
+**Como resolver:** refazer o deploy, o seed e a configuração do frontend:
+```bash
+npm run contratos:deploy:v2:toy
+npm run contratos:seed:toy
+npm run front:env:v2
+```
+O backend reconstrói o índice local (`backend/data/indice-v2.json`) a partir do bloco do novo deploy.
 
 ---
 
@@ -133,8 +139,8 @@ Depois, conferir com `npm run infra:status`.
 **Sintomas comuns:** endereço de contrato vazio, rede errada, ou erro ao enviar transação pela MetaMask.
 
 **Como conferir:**
-- `packages/shared/deployments/toy.json` existe e tem `RegistroDocumentos`;
-- `frontend/.env.local` foi gerado com `npm run front:env`;
+- `packages/shared/deployments/toy.v2.json` existe e tem `address`;
+- `frontend/.env.local` foi gerado com `npm run front:env:v2`;
 - a MetaMask está conectada à rede local correta (RPC `http://127.0.0.1:10003` e chainId da toy).
 
 ---

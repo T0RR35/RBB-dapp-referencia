@@ -1,13 +1,14 @@
-# Sample Hardhat Project
+# Contratos
 
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.
+Contrato Solidity `RegistroDocumentosV2` (Hardhat), com testes e scripts de deploy/seed para a rede toy local.
 
-Try running some of the following tasks:
+Comandos a partir da raiz do repositório:
 
-```shell
-npx hardhat help
-npx hardhat test
-REPORT_GAS=true npx hardhat test
-npx hardhat node
-npx hardhat ignition deploy ./ignition/modules/Lock.js
+```bash
+npm run contratos:compilar
+npm run contratos:testar
+npm run contratos:deploy:v2:toy
+npm run contratos:seed:toy
 ```
+
+O deploy publica `RegistroDocumentosV2` na rede toy e grava a ABI e os dados do deploy em `packages/shared/`.
