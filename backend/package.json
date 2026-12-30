@@ -3,12 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "description": "",
-  "main": "src/server.js",
+  "main": "src/v2/server.js",
   "scripts": {
-    "dev": "node --watch src/server.js",
-    "test": "node --test",
-    "dev:v2": "node --watch src/v2/server.js",
-    "start:v2": "node src/v2/server.js"
+    "dev": "node --watch src/v2/server.js",
+    "start": "node src/v2/server.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

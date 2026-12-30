@@ -21,7 +21,7 @@
     "smoke": "node scripts/smoke.js",
     "contratos:deploy:v2:toy": "npm --prefix contracts run deploy:v2:toy",
     "contratos:seed:toy": "npm --prefix contracts run seed:toy",
-    "back:v2": "npm --prefix backend run dev:v2",
+    "back:v2": "npm --prefix backend run dev",
     "back:test": "npm --prefix backend test",
     "front:env:v2": "node scripts/gerar-env-front-v2.js"
 
